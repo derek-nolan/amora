@@ -10,11 +10,29 @@
   .codex-section { border: 1px solid var(--hairline); background: var(--ink-raised); padding: 26px 28px; border-radius: 8px; margin: 26px 0; }
   .codex-section h2 { margin: 0 0 4px; font-size: 1.4rem; }
   .codex-section .intro { color: var(--vellum-dim); font-size: .95rem; margin-bottom: 18px; }
-  .codex-jump, .part-jump { display: flex; flex-wrap: wrap; gap: 6px 10px; }
-  .codex-jump { margin: 20px 0 10px; }
-  .part-jump { margin: 4px 0 20px; padding-bottom: 16px; border-bottom: 1px dotted var(--hairline); }
-  .codex-jump a, .part-jump a { font-size: .82rem; color: var(--vellum-dim); text-decoration: none; border-bottom: 1px dotted var(--hairline); }
-  .codex-jump a:hover, .part-jump a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+  .codex-jump { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 20px 0 10px; }
+  .codex-jump a { font-size: .82rem; color: var(--vellum-dim); text-decoration: none; border-bottom: 1px dotted var(--hairline); }
+  .codex-jump a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+  .part-jump {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px 24px;
+    margin: 4px 0 24px;
+    padding: 16px 18px;
+    background: rgba(0,0,0,0.18);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+  }
+  .part-jump a {
+    display: block;
+    font-size: .78rem;
+    line-height: 1.5;
+    color: var(--vellum-dim);
+    text-decoration: none;
+    padding: 3px 0;
+  }
+  .part-jump a::before { content: '\203a'; color: var(--bronze); margin-right: 7px; }
+  .part-jump a:hover { color: var(--bronze); }
   .system-block { border-bottom: 1px dotted var(--hairline); padding: 14px 0; }
   .system-block:last-child { border-bottom: none; }
   .system-block h3 { margin: 0; font-size: 1.05rem; color: var(--vellum); display: inline; }
