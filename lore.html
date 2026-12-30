@@ -7,9 +7,22 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .lore-entry { border-bottom: 1px solid var(--hairline); padding: 20px 0; }
-  .lore-entry h2 { margin: 0 0 8px; font-size: 1.15rem; }
-  .lore-entry p { font-size: .92rem; margin: 4px 0; }
+  .lore-jump { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 20px 0 30px; }
+  .lore-jump a { font-size: .82rem; color: var(--vellum-dim); text-decoration: none; border-bottom: 1px dotted var(--hairline); }
+  .lore-jump a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+  .lore-entry {
+    border: 1px solid var(--hairline);
+    background: var(--ink-raised);
+    border-radius: 8px;
+    border-left: 3px solid var(--bronze-dim);
+    padding: 26px 28px;
+    margin: 22px 0;
+  }
+  .lore-entry:nth-of-type(even) { border-left-color: var(--steel-dim); }
+  .lore-entry h2 { margin: 0 0 12px; font-size: 1.25rem; }
+  .lore-entry p { font-size: .94rem; line-height: 1.68; margin: 10px 0; max-width: 70ch; }
+  .lore-entry.lore-aside { background: transparent; border-style: dashed; padding: 18px 24px; }
+  .lore-entry.lore-aside p { max-width: none; }
 </style>
 </head>
 <body><div class="starfield"></div>
@@ -52,6 +65,29 @@
     concepts that struggle plays out through, across both timelines.</p>
   </section>
 
+  <nav class="lore-jump">
+    <a href="#amora-and-vanmere">Amora &amp; Vanmere</a>
+    <a href="#deep-history">Deep History</a>
+    <a href="#the-oath-wars">The Oath Wars</a>
+    <a href="#the-shattering">War of Ash and Glass / Shattering</a>
+    <a href="#badlands-origin">The Badlands' Origin</a>
+    <a href="#the-dominion">The Dominion</a>
+    <a href="#the-durrel-pattern">The Durrel Pattern</a>
+    <a href="#the-name-taren">The Name Taren</a>
+    <a href="#the-western-icewardens">Western Icewardens</a>
+    <a href="#the-whispering-frost">Whispering Frost</a>
+    <a href="#luminara">Luminara</a>
+    <a href="#shah-veil">Shah / the Veil</a>
+    <a href="#first-authority">First Authority of Alderwick</a>
+    <a href="#great-seals">Great Seals &amp; Warden Lineages</a>
+    <a href="#severance">Severance</a>
+    <a href="#ley-heirs">Ley-Heirs</a>
+    <a href="#resonance-anchors-dyads">Resonance, Anchors &amp; Dyads</a>
+    <a href="#dating-arv">Dating &amp; Cyberpunk Eras</a>
+    <a href="#the-choir">The Choir</a>
+    <a href="#the-chain-veil-tech">The Chain / the Veil</a>
+  </nav>
+
   <div class="lore-entry">
     <h2 id="amora-and-vanmere">Amora and Vanmere</h2>
     <p>Two names that sit at different scales and are easy to conflate. <strong>Amora</strong>
@@ -69,8 +105,8 @@
     exists on Amora remains genuinely open rather than invented.</p>
   </div>
 
-  <div class="lore-entry">
-    <h2>Deep History: Before the Heartwardens</h2>
+  <div class="lore-entry lore-aside">
+    <h2 id="deep-history">Deep History: Before the Heartwardens</h2>
     <p>Nearly a millennium before Zethyr and Taren revive the Heartwardens in Campaign I,
     two catastrophes reshaped Vanmere and left marks every later age still lives inside —
     a shattered paladin tradition, and a desert where a magical war once was. The three
@@ -325,7 +361,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>The Badlands' True Origin</h2>
+    <h2 id="badlands-origin">The Badlands' True Origin</h2>
     <p>The Shattering is the buried truth behind the region every campaign page since
     Campaign I has simply called the Badlands. Now dated to c. -905 ARV (Campaign
     <a href="campaign-b17.html">B17</a>) — see the
@@ -542,7 +578,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>Luminara</h2>
+    <h2 id="luminara">Luminara</h2>
     <p>The Radiant One — goddess of justice, mercy, and light. Highever's early paladins,
     the Silver Dawn, and later Light-resistance traditions in Timeline B all look to her
     as the model for compassionate order; <a href="characters.html#lio-serrin-later-vareth">Lio
@@ -567,7 +603,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>Shah / the Veil</h2>
+    <h2 id="shah-veil">Shah / the Veil</h2>
     <p>The shadowed divine or metaphysical axis associated in Timeline B with sovereignty,
     hierarchy, and consolidation. The sources use "Veil" for several related things — a
     magical force, an ideology, an entity, and a category of resonance — so context
@@ -583,7 +619,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>The First Authority of Alderwick</h2>
+    <h2 id="first-authority">The First Authority of Alderwick</h2>
     <p>Ancient civic infrastructure predating the Great Seals entirely — recovered in
     Campaign <a href="campaign-b18.html">B18</a>, roughly twenty-five years before the
     Seals are ever set. The First Authority was an emergency public-works office for
@@ -609,7 +645,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>The Great Seals and Warden Lineages</h2>
+    <h2 id="great-seals">The Great Seals and Warden Lineages</h2>
     <p>The oldest magic system in Amora, predating both the Dominion and the Ley-Heir
     cycle — a distributed custodial network, not a ladder with Heart at the top. Every
     Great Seal has its own Warden lineage, trained to recognise and stabilise the
@@ -756,7 +792,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>Resonance, Anchors &amp; Dyads</h2>
+    <h2 id="resonance-anchors-dyads">Resonance, Anchors &amp; Dyads</h2>
     <p>Timeline B and 4CE-era Timeline A both develop a magic system built on bonded
     pairs rather than artefacts: an Anchor (stabilising figure) and a Thread or Voice
     (the paired counterpart), whose trust and consent generate magical effect. First
@@ -767,7 +803,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>Dating: ARV and the Four Cyberpunk Eras</h2>
+    <h2 id="dating-arv">Dating: ARV and the Four Cyberpunk Eras</h2>
     <p>ARV is the single continuous calendar across both timelines (see the
     <a href="chronology.html">Chronology</a> page for exact dates). "CE" doesn't mean
     Common Era — it labels the points where Amora's history swings into a cyberpunk
@@ -793,7 +829,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>The Choir</h2>
+    <h2 id="the-choir">The Choir</h2>
     <p>Referenced in passing across the Dating entry and the Chain/Veil-as-technology
     entry without ever getting its own explanation — a distributed will, algorithmic and
     devotional, trained on the Dominion's own catechism and set loose to complete it in a
@@ -819,7 +855,7 @@
   </div>
 
   <div class="lore-entry">
-    <h2>The Chain / the Veil (as technology)</h2>
+    <h2 id="the-chain-veil-tech">The Chain / the Veil (as technology)</h2>
     <p>Beyond its divine-axis meaning, "the Veil" also names the specific reality-shaping
     magic Taren founds the Dominion on in Campaign II — later broken into Choir engines,
     Concord law, and eventually resonance across the ages that follow. Its recurring

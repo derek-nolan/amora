@@ -7,13 +7,23 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .codex-section { border: 1px solid var(--hairline); background: var(--ink-raised); padding: 26px 28px; border-radius: 3px; margin: 26px 0; }
+  .codex-section { border: 1px solid var(--hairline); background: var(--ink-raised); padding: 26px 28px; border-radius: 8px; margin: 26px 0; }
   .codex-section h2 { margin: 0 0 4px; font-size: 1.4rem; }
   .codex-section .intro { color: var(--vellum-dim); font-size: .95rem; margin-bottom: 18px; }
+  .codex-jump, .part-jump { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .codex-jump { margin: 20px 0 10px; }
+  .part-jump { margin: 4px 0 20px; padding-bottom: 16px; border-bottom: 1px dotted var(--hairline); }
+  .codex-jump a, .part-jump a { font-size: .82rem; color: var(--vellum-dim); text-decoration: none; border-bottom: 1px dotted var(--hairline); }
+  .codex-jump a:hover, .part-jump a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
   .system-block { border-bottom: 1px dotted var(--hairline); padding: 14px 0; }
   .system-block:last-child { border-bottom: none; }
-  .system-block h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--vellum); }
+  .system-block h3 { margin: 0; font-size: 1.05rem; color: var(--vellum); display: inline; }
   .system-block p { margin: 4px 0; font-size: .92rem; color: var(--vellum-dim); }
+  .system-block > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 9px; margin-bottom: 6px; }
+  .system-block > summary::-webkit-details-marker { display: none; }
+  .system-block > summary::before { content: '\25b8'; font-size: .72rem; color: var(--bronze); transition: transform .15s ease; flex-shrink: 0; }
+  .system-block[open] > summary::before { transform: rotate(90deg); }
+  .system-block > summary:hover h3 { color: var(--bronze-bright); }
   .stage-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 12px 0; }
   .stage-table td, .stage-table th { text-align: left; padding: 8px 10px; border-bottom: 1px dotted var(--hairline); vertical-align: top; }
   .stage-table th { font-family: 'JetBrains Mono', monospace; font-size: .68rem; text-transform: uppercase; color: var(--vellum-dim); }
@@ -60,9 +70,19 @@
     page for the high-level overview; this page goes deeper.</p>
   </section>
 
+  <nav class="codex-jump">
+    <a href="#great-seals-warden-lineages">I. Great Seals &amp; Wardens</a>
+    <a href="#ley-heirs-dominion-pattern">II. Ley-Heirs &amp; Dominion</a>
+    <a href="#anchor-thread-resonance">III. Anchor/Thread Resonance</a>
+    <a href="#ley-heir-overwrite-system">IV. Ley-Heir Overwrite</a>
+    <a href="#recurring-techniques">V. Recurring Techniques</a>
+    <a href="#meaning-identity-coercion">VI. Meaning &amp; Coercion</a>
+    <a href="#system-index">Index: where each system shows up</a>
+  </nav>
+
   <!-- SEALS & BINDERS -->
   <div class="codex-section">
-    <h2>I. The Great Seals and Warden Lineages</h2>
+    <h2 id="great-seals-warden-lineages">I. The Great Seals and Warden Lineages</h2>
     <p class="intro">Amora's oldest reconstructed continent-scale pressure-regulation
     system, predating both the Dominion and the Ley-Heir cycle — but not the origin of
     magic itself; older Binder traditions and paladin oath magic demonstrably predate the
@@ -70,8 +90,45 @@
     custodial network, not a ladder with Heart at the top: each Seal regulates a distinct
     pressure in the world, and Heart moderates the network rather than ruling it.</p>
 
-    <div class="system-block">
-      <h3>Four terms, kept distinct</h3>
+    <nav class="part-jump">
+      <a href="#four-terms-kept-distinct">Four terms, kept distinct</a>
+      <a href="#the-heart-seal">The Heart Seal</a>
+      <a href="#four-heart-terms-kept-distinct">Four Heart terms, kept distinct</a>
+      <a href="#the-frost-ice-seal">The Frost / Ice Seal</a>
+      <a href="#the-flame-seal">The Flame Seal</a>
+      <a href="#the-stone-earthbound-seal">The Stone / Earthbound Seal</a>
+      <a href="#storm-seal">The Storm Seal (located, Campaign B19; Warden recognised, Campaign B20)</a>
+      <a href="#storm-walker">Storm Walker and the Western Pressure Station — not the Storm Seal</a>
+      <a href="#storm-walker-mechanics">Storm Walker — Ranger 3 Feature Package</a>
+      <a href="#storm-warden">The Storm Warden — B20 Recognition</a>
+      <a href="#inner-way">The Inner Way (verified, Campaign B20)</a>
+      <a href="#ancient-ways">The Ancient Ways (Campaign B21) — not the Great Seals, not the Inner Way</a>
+      <a href="#shaw-s-forced-selection-apparatus-campaign-b21-a-modification-not-original-way-machinery">Shaw's Forced-Selection Apparatus (Campaign B21) — a modification, not original Way machinery</a>
+      <a href="#the-life-seal">The Life Seal</a>
+      <a href="#shadow-seal">The Shadow Seal</a>
+      <a href="#the-light-seal">The Light Seal</a>
+      <a href="#pale-light-collars-and-the-radiant-office-campaign-b22">Pale Light, Collars, and the Radiant Office (Campaign B22)</a>
+      <a href="#corvane-s-colossal-manifestations-pressure-not-the-seals-campaign-b22">Corvane's Colossal Manifestations — Pressure, Not the Seals (Campaign B22)</a>
+      <a href="#the-amber-conduit-phenomenon-and-the-deep-conduits-campaign-b22">The Amber Conduit Phenomenon and the Deep Conduits (Campaign B22)</a>
+      <a href="#glass-command-architecture-campaign-b23">Glass Command Architecture (Campaign B23)</a>
+      <a href="#joren-cassel-s-c-17-a-private-derivative-not-all-of-glass-campaign-b23">Joren Cassel's C-17 — A Private Derivative, Not All of Glass (Campaign B23)</a>
+      <a href="#darian-rell-s-personal-conditioning-glass-inside-a-genuine-relationship-campaign-b24">Darian Rell's Personal Conditioning — Glass Inside a Genuine Relationship (Campaign B24)</a>
+      <a href="#greyfen-s-intake-programme-and-siege-apparatus-campaign-b24">Greyfen's Intake Programme &amp; Siege Apparatus (Campaign B24)</a>
+      <a href="#the-crown-of-the-undying-king-and-restoration-without-consent-campaign-b25">The Crown of the Undying King &amp; Restoration Without Consent (Campaign B25)</a>
+      <a href="#the-eight-original-great-seal-watches-named-campaign-b25">The Eight Original Great Seal Watches, Named (Campaign B25)</a>
+      <a href="#before-the-seals-houses-binders-and-setting-campaign-b17">Before the Seals: Houses, Binders, and Setting (Campaign B17)</a>
+      <a href="#the-first-authority-of-alderwick-campaign-b18-not-a-seal-system">The First Authority of Alderwick (Campaign B18) — not a Seal system</a>
+      <a href="#eight-seals-the-current-working-registry">Eight Seals: the current working registry</a>
+      <a href="#legacy-retired-seal-terminology">Legacy / Retired Seal Terminology</a>
+      <a href="#a-note-on-confidence">A note on confidence</a>
+      <a href="#the-dark-filament">The Dark Filament</a>
+      <a href="#icewarden-fall">The Fall of the Icewardens</a>
+      <a href="#timeline-b-s-reconciliation-correction-not-erasure">Timeline B's Reconciliation — Correction, Not Erasure</a>
+      <a href="#the-western-icewardens-campaign-b16">The Western Icewardens (Campaign B16)</a>
+    </nav>
+
+    <details class="system-block" id="four-terms-kept-distinct" open>
+      <summary><h3>Four terms, kept distinct</h3></summary>
       <p><strong>The Seal</strong> — a metaphysical structure regulating one pressure;
       related to the others but not interchangeable. <strong>The Warden lineage</strong>
       — a hereditary or custodial bloodline linked to one Seal, often carrying an older
@@ -87,10 +144,10 @@
       Warden order's own legitimacy; the Icebinders are the fallen form of the
       Icewardens, and Taren's Veilwardens are the Dominion-era corruption and renaming of
       the Heartwardens themselves.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Heart Seal</h3>
+    <details class="system-block" id="the-heart-seal" open>
+      <summary><h3>The Heart Seal</h3></summary>
       <p><strong>Warden lineage:</strong> Heartwardens; the Durrel Heartbinder line.
       <strong>Location:</strong> Silver Bastion — direct canon, the strongest fixed
       seal-location in the setting, with ancestral custody and a Heart Vault also at
@@ -100,10 +157,10 @@
       held — see <a href="characters.html#tarenus-durrel">Tarenus Durrel</a>, who accepted
       its first permanent watch. Its original, recovered definition: to keep the measure
       of the other seven pressures against one another, never to command them.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Four Heart terms, kept distinct</h3>
+    <details class="system-block" id="four-heart-terms-kept-distinct" open>
+      <summary><h3>Four Heart terms, kept distinct</h3></summary>
       <p>The same word covers four genuinely different things across the source
       material, and older documents sometimes blur them — worth separating explicitly
       rather than letting one term's wording accidentally relocate another.</p>
@@ -122,10 +179,10 @@
       <a href="relics.html#heart-medallion">Relics &amp; Artefacts</a>. Not a portable
       version of the Seal itself, despite some older sources calling it a "Core
       Heart-Seal."</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Frost / Ice Seal</h3>
+    <details class="system-block" id="the-frost-ice-seal" open>
+      <summary><h3>The Frost / Ice Seal</h3></summary>
       <p><strong>Warden lineage:</strong> Icewardens. <strong>Location:</strong> Menge,
       broadly — Vyrn's Spring is the specific named marker (strong inference from the
       map); the exact original Seal sanctuary is unrecovered. The Icewardens are the
@@ -135,26 +192,26 @@
       their allies settled the Seal in Campaign I. "Icebinder" is not a neutral umbrella
       term for the whole Frost lineage; it names the fall itself. See <a href="#icewarden-fall">the
       fall of the Icewardens</a> below.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Flame Seal</h3>
+    <details class="system-block" id="the-flame-seal" open>
+      <summary><h3>The Flame Seal</h3></summary>
       <p><strong>Warden lineage:</strong> Flamewardens; Arienna Lume's line
       (Flamebinder in older bloodline terminology). <strong>Location:</strong>
       Evermere — interpretive map key; the exact Campaign I Seal site itself is
       unrecovered, though Arienna and Collegium activity are rooted there.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Stone / Earthbound Seal</h3>
+    <details class="system-block" id="the-stone-earthbound-seal" open>
+      <summary><h3>The Stone / Earthbound Seal</h3></summary>
       <p><strong>Warden lineage:</strong> Stonewardens. Aldric Fen appears associated
       with this line in a legacy mapping only — treat as unconfirmed representative.
       <strong>Location:</strong> Greymount — interpretive map key; exact site
       unrecovered.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="storm-seal">
-      <h3>The Storm Seal (located, Campaign B19; Warden recognised, Campaign B20)</h3>
+    <details class="system-block" id="storm-seal" open>
+      <summary><h3>The Storm Seal (located, Campaign B19; Warden recognised, Campaign B20)</h3></summary>
       <p><strong>Location:</strong> East of ruined <a href="atlas.html#alderwick">Alderwick</a>,
       deep in the Badlands — located directly, through firsthand contact, superseding the
       earlier <a href="atlas.html#outpost-nine">Outpost Nine</a> map-keyed placement
@@ -188,10 +245,10 @@
       strain. B20 does not introduce a second Storm crisis or a hidden further repair —
       its Great Seal content is the Warden recognition and the eightfold geometry covered
       below, not a new containment problem.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="storm-walker">
-      <h3>Storm Walker and the Western Pressure Station — not the Storm Seal</h3>
+    <details class="system-block" id="storm-walker" open>
+      <summary><h3>Storm Walker and the Western Pressure Station — not the Storm Seal</h3></summary>
       <p>B19 draws a firm distinction between three separate things that share the same
       general subject: the Storm Great Seal itself (above); the <strong>Western Pressure
       Station</strong> beneath Marker Sixteen in the <a href="atlas.html#the-badlands">Badlands</a>,
@@ -218,10 +275,10 @@
       office he goes on to hold. See
       <a href="characters.html#benjamin-ben-strake">Benjamin Strake</a> and
       <a href="campaign-b19.html">Campaign B19</a> for the full B19 account.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="storm-walker-mechanics">
-      <h3>Storm Walker — Ranger 3 Feature Package</h3>
+    <details class="system-block" id="storm-walker-mechanics" open>
+      <summary><h3>Storm Walker — Ranger 3 Feature Package</h3></summary>
       <p>Ben's Storm Walker adaptation is a Ranger 3 subclass package, not a spellcasting
       tradition of its own. <strong>Stormforged Explorer</strong> gives him Resistance to
       lightning damage — resistance, not immunity, so a sufficiently powerful storm effect
@@ -249,10 +306,10 @@
       not counted against that list. Rather than an ability score increase, he takes the
       Sharpshooter feat, raising Dexterity from 17 to 18. At the B20 endpoint he has 40
       max HP.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="storm-warden">
-      <h3>The Storm Warden — B20 Recognition</h3>
+    <details class="system-block" id="storm-warden" open>
+      <summary><h3>The Storm Warden — B20 Recognition</h3></summary>
       <p>A fourth term, kept just as distinct as the other three: <strong>Storm</strong> is
       the magical domain itself; the <strong>Storm Great Seal</strong> is the enduring
       structure that holds Storm within measure; <strong>Storm Walker</strong> is Ben's
@@ -282,10 +339,10 @@
       and the rest of the North Fountain and Deep Market haul — is high-fantasy adventuring
       gear, not Great Seal infrastructure, and carries no automatic Storm significance of
       its own. See <a href="relics.html">Relics &amp; Artefacts</a> for the itemised loot.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="inner-way">
-      <h3>The Inner Way (verified, Campaign B20)</h3>
+    <details class="system-block" id="inner-way" open>
+      <summary><h3>The Inner Way (verified, Campaign B20)</h3></summary>
       <p>The Hall of the Open Sky, inside ruined Alderwick, carries an exact surviving
       inscription — <strong>Hall of the Open Sky · Public Refuge in Storm · The Inner Way
       Is Not for Refuge</strong> — that B19 could only read, not test. B20 confirms the
@@ -295,10 +352,10 @@
       This is deliberately not a complete network — the builders, the full route map, and
       the access rules for anyone other than Ben remain unresolved open threads, not
       settled facts to extrapolate from.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="ancient-ways">
-      <h3>The Ancient Ways (Campaign B21) — not the Great Seals, not the Inner Way</h3>
+    <details class="system-block" id="ancient-ways" open>
+      <summary><h3>The Ancient Ways (Campaign B21) — not the Great Seals, not the Inner Way</h3></summary>
       <p>Roughly 1,271 years before B20's Inner Way is verified, Campaign B21 recovers a
       much older mortal-built transit system: the "ancient Ways," infrastructure erected
       by ordinary builders rather than any Seal or Warden lineage. A working Way requires
@@ -347,10 +404,10 @@
       point: a damaged Way can retain more than one plausible route-state for the same
       crossing, and recovering a traveller doesn't certify which retained state, if any,
       is the "real" one.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Shaw's Forced-Selection Apparatus (Campaign B21) — a modification, not original Way machinery</h3>
+    <details class="system-block" id="shaw-s-forced-selection-apparatus-campaign-b21-a-modification-not-original-way-machinery" open>
+      <summary><h3>Shaw's Forced-Selection Apparatus (Campaign B21) — a modification, not original Way machinery</h3></summary>
       <p>Edmund Shaw's portable frame and its black calibration sphere are a coercive
       modern addition to Receiving House IV, not part of the ancient Ways' own design.
       The apparatus works by falsifying its celestial targeting — feeding the Way a fake
@@ -360,18 +417,18 @@
       and removed from active play after Alec Verran's party ends the operation in
       Campaign <a href="campaign-b21.html" class="tl-b">B21</a>; nothing about it should
       be read back into the ancient Ways' original mortal-built design above.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Life Seal</h3>
+    <details class="system-block" id="the-life-seal" open>
+      <summary><h3>The Life Seal</h3></summary>
       <p><strong>Warden lineage:</strong> unrecovered. Confirmed as part of the current
       eight-Seal registry; no location, representative, or further detail has surfaced
       yet. Recorded here rather than left off the registry, and rather than invented
       beyond what's attested.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="shadow-seal">
-      <h3>The Shadow Seal</h3>
+    <details class="system-block" id="shadow-seal" open>
+      <summary><h3>The Shadow Seal</h3></summary>
       <p><strong>Warden lineage:</strong> unresolved — Campaign <a href="campaign-b22.html">B22</a>
       confirms the Seal's modern location without identifying a modern Warden.
       <strong>Location:</strong> Vesperhold, an ancient mountain fortress deep in the
@@ -389,10 +446,10 @@
       closure through black-glass Shadow compatibility, not Warden recognition, and is not
       established as Shadow Warden; Vesperhold's Keeper, Naeva Corren, is likewise a
       custodian rather than a Warden.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Light Seal</h3>
+    <details class="system-block" id="the-light-seal" open>
+      <summary><h3>The Light Seal</h3></summary>
       <p><strong>Warden lineage:</strong> unrecovered. Confirmed as part of the current
       eight-Seal registry; no location, representative, or further detail has surfaced
       yet. Not to be confused with Luminara herself, or with the general concept of
@@ -402,10 +459,10 @@
       over Corvane, and separately at the High Orrery of Caereth — without recovering the
       Light Seal's own modern sanctuary or Warden; see this section's B22 subsection below
       for the hard separation between Light pressure and Luminara.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Pale Light, Collars, and the Radiant Office (Campaign B22)</h3>
+    <details class="system-block" id="pale-light-collars-and-the-radiant-office-campaign-b22" open>
+      <summary><h3>Pale Light, Collars, and the Radiant Office (Campaign B22)</h3></summary>
       <p>Pale Light is an artificial, imposed white-radiance practice built by the Radiant
       Office — a covert network compromised into Corvane's civic, medical, and religious
       systems, using a false "Night Authority" to make irregular orders look legitimate.
@@ -428,10 +485,10 @@
       never grants Eli a formal Warden office, general magical detection, or proof that
       Shadow is inherently benevolent — B22 continues the hard canon that Shadow is not
       inherently evil and should not be reduced to moral alignment.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Corvane's Colossal Manifestations — Pressure, Not the Seals (Campaign B22)</h3>
+    <details class="system-block" id="corvane-s-colossal-manifestations-pressure-not-the-seals-campaign-b22" open>
+      <summary><h3>Corvane's Colossal Manifestations — Pressure, Not the Seals (Campaign B22)</h3></summary>
       <p>Years of Office interference and the Quiet House's rupture allow uncontrolled
       Shadow pressure to gather into a colossal moving Shadow manifestation over Corvane. A
       separate colourless manifestation of genuine Light pressure rises reactively in
@@ -447,10 +504,10 @@
       accumulated pressure into Corvane and the surrounding land instead of dispersing it
       cleanly; see the <a href="atlas.html#brevair">Atlas's Brevair entry</a> for the
       resulting Corvane Disaster's permanent geography.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Amber Conduit Phenomenon and the Deep Conduits (Campaign B22)</h3>
+    <details class="system-block" id="the-amber-conduit-phenomenon-and-the-deep-conduits-campaign-b22" open>
+      <summary><h3>The Amber Conduit Phenomenon and the Deep Conduits (Campaign B22)</h3></summary>
       <p>Beyond a breach in Corvane's western freight district, Eli reaches a vast ancient
       observation landscape whose exact cosmological or geographic nature is never
       established — explicitly not confirmed as another world, an eight-Seal nexus, or the
@@ -476,10 +533,10 @@
       infrastructure distinct from both the ancient Ways recovered in <a href="campaign-b21.html">Campaign
       B21</a> and B20's separate Inner Way — a third, unrelated transit/pressure layer that
       should not be merged with either.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Glass Command Architecture (Campaign B23)</h3>
+    <details class="system-block" id="glass-command-architecture-campaign-b23" open>
+      <summary><h3>Glass Command Architecture (Campaign B23)</h3></summary>
       <p>Roughly 1,265 years before B22's Pale Light and the Radiant Office, Campaign
       <a href="campaign-b23.html">B23</a> recovers the War of Ash and Glass's own wartime
       command technology directly, c. -922 ARV: Glass-aligned command practice can operate
@@ -502,10 +559,10 @@
       together — the lower sanctuary, the cistern gallery, and the east-bridge command
       room — safely renders thirty-two active collars passive at once. Neither method should
       be extrapolated into a universal rule for every Glass site B23 doesn't directly show.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Joren Cassel's C-17 — A Private Derivative, Not All of Glass (Campaign B23)</h3>
+    <details class="system-block" id="joren-cassel-s-c-17-a-private-derivative-not-all-of-glass-campaign-b23" open>
+      <summary><h3>Joren Cassel's C-17 — A Private Derivative, Not All of Glass (Campaign B23)</h3></summary>
       <p>Joren Cassel, a former lieutenant in Ser Aldren Voss's Rookwatch command programme,
       builds a private coercive system around attachment, approval, and chosen sexual
       submission rather than Voss's cruder pain-based methods. Without Matt Harcourt's
@@ -532,10 +589,10 @@
       disadvantage is a real breakthrough — no active Joren command survives by default —
       and Ronan Vale's later personal influence over Matt at Kelder's Reach is explicitly
       nonmagical, carrying no established command-magic component of its own.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Darian Rell's Personal Conditioning — Glass Inside a Genuine Relationship (Campaign B24)</h3>
+    <details class="system-block" id="darian-rell-s-personal-conditioning-glass-inside-a-genuine-relationship-campaign-b24" open>
+      <summary><h3>Darian Rell's Personal Conditioning — Glass Inside a Genuine Relationship (Campaign B24)</h3></summary>
       <p>Roughly two years after Joren Cassel's private derivative, Campaign
       <a href="campaign-b24.html">B24</a> recovers a second, distinct close-range application
       of wartime Glass technology: concealed personal fittings — wrist items, clothing
@@ -557,10 +614,10 @@
       circumstances under which they were given. Ordinary reassurance and intimate language
       are not thereby rendered universally magical outside the specific equipment B24 actually
       plays — the danger lies in the concealed system, not in everyday words.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Greyfen's Intake Programme &amp; Siege Apparatus (Campaign B24)</h3>
+    <details class="system-block" id="greyfen-s-intake-programme-and-siege-apparatus-campaign-b24" open>
+      <summary><h3>Greyfen's Intake Programme &amp; Siege Apparatus (Campaign B24)</h3></summary>
       <p>Greyfen functions as a prepared, domestic-looking intake and controlled-return
       station — intended to process a conditioned Mark Harcourt and send him back to Caldreth
       as a durable, outwardly ordinary route to Matt Harcourt and Tarenus Durrel. The plan
@@ -589,10 +646,10 @@
       cycle (c. -914 to -913 ARV), and the ancient sealed doors beneath Kelder's Reach remain
       closed and unidentified — their builders, purpose, and any relationship to later Great
       Seal history are explicitly unresolved, not evidence of one by default.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Crown of the Undying King &amp; Restoration Without Consent (Campaign B25)</h3>
+    <details class="system-block" id="the-crown-of-the-undying-king-and-restoration-without-consent-campaign-b25" open>
+      <summary><h3>The Crown of the Undying King &amp; Restoration Without Consent (Campaign B25)</h3></summary>
       <p>Campaign <a href="campaign-b25.html">B25</a> recovers a restoration tradition
       distinct from any Great Seal, Way-network, or Radiant Office process documented
       elsewhere on this site: Malachar Veyne's death cult, the Disciples of the Undying
@@ -616,10 +673,10 @@
       the outward appearance of health, but disconnecting the command that held him is not
       established as a cure for his underlying undeath — the two are separate questions,
       and this site does not collapse one into the other.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Eight Original Great Seal Watches, Named (Campaign B25)</h3>
+    <details class="system-block" id="the-eight-original-great-seal-watches-named-campaign-b25" open>
+      <summary><h3>The Eight Original Great Seal Watches, Named (Campaign B25)</h3></summary>
       <p>B25 recovers the first complete naming of every original holder of the eight Great
       Seal watches: Heart — <a href="characters.html#tarenus-durrel">Tarenus Durrel</a>,
       Devotion; Frost — Edric Valen, Crown; Stone — Helena Stonecroft; Flame —
@@ -636,10 +693,10 @@
       elsewhere in this record (Storm's Ben Strake, Western Frost's Nick Soren, and Shadow's
       confirmed intact status at Vesperhold), and Frost, Stone, and Life's own modern sites
       remain unconfirmed historical leads, not visited locations.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Before the Seals: Houses, Binders, and Setting (Campaign B17)</h3>
+    <details class="system-block" id="before-the-seals-houses-binders-and-setting-campaign-b17" open>
+      <summary><h3>Before the Seals: Houses, Binders, and Setting (Campaign B17)</h3></summary>
       <p>Every Great Seal existed as an older, unsealed pressure long before it was ever
       set — and every one of those pressures had its own House and Binder tradition
       caring for it first. B17 recovers the actual terminology directly from
@@ -671,10 +728,10 @@
       reconstruction, not an overclaim — it doesn't prove every later Warden institution
       developed in exactly this same organisational form, only that this is how it began
       at the Great Seals themselves.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The First Authority of Alderwick (Campaign B18) — not a Seal system</h3>
+    <details class="system-block" id="the-first-authority-of-alderwick-campaign-b18-not-a-seal-system" open>
+      <summary><h3>The First Authority of Alderwick (Campaign B18) — not a Seal system</h3></summary>
       <p>Roughly twenty-five years before the Great Seals are ever set, pre-Shattering
       <a href="atlas.html#alderwick">Alderwick</a> was governed on civic matters by the
       <strong>First Authority</strong>, an emergency public-works office for "waters,
@@ -695,10 +752,10 @@
       each system is tracked separately until direct evidence connects them. See
       <a href="lore.html">Lore</a> for the fuller narrative account and
       <a href="campaign-b18.html">Campaign B18</a> for the full excavation.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Eight Seals: the current working registry</h3>
+    <details class="system-block" id="eight-seals-the-current-working-registry" open>
+      <summary><h3>Eight Seals: the current working registry</h3></summary>
       <p>Campaign B16 establishes the current registry as <strong>Heart, Flame, Stone,
       Storm, Life, Shadow, Light, and Frost</strong> — each with its own Warden lineage.
       This supersedes an earlier working list that included Aether/Air, Veil, and
@@ -733,10 +790,10 @@
       and Silver Bastion/Heart — an informal agreement to copy and share significant
       records, explicitly not a restored ancient council or hierarchy, with no point
       declared superior.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Legacy / Retired Seal Terminology</h3>
+    <details class="system-block" id="legacy-retired-seal-terminology" open>
+      <summary><h3>Legacy / Retired Seal Terminology</h3></summary>
       <p>Older material — mostly early Timeline A campaigns — refers to three names that
       no longer appear in the active eight-Seal registry: <strong>Aether/Air</strong>
       (Aetherwardens/Airwardens; Arion Venn appears associated with this line in a legacy
@@ -752,10 +809,10 @@
       that reference them. What changed is simply that they aren't part of the current
       eight-Seal model B16 and B17 establish; they were never confirmed as additional
       Seals, and this site doesn't retroactively count them as a ninth or tenth.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>A note on confidence</h3>
+    <details class="system-block" id="a-note-on-confidence" open>
+      <summary><h3>A note on confidence</h3></summary>
       <p>Only the Heart Seal's location at Silver Bastion is direct canon. The Frost
       Seal's placement at Vyrn's Spring is a strong inference from the map. Flame and
       Stone's Warden lineages are confirmed but their exact sites are not recoverable
@@ -768,18 +825,18 @@
       registry but currently have no location or named representative at all. Named
       representatives outside Heart, Frost, and Flame trace to legacy mappings only and
       should be read as unconfirmed until firmer material surfaces.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Dark Filament</h3>
+    <details class="system-block" id="the-dark-filament" open>
+      <summary><h3>The Dark Filament</h3></summary>
       <p>During the first Heart Seal stabilisation, Zethyr's Heart Medallion drew in a
       trace of Veil-energy too weak to corrupt immediately, but sufficient to seed a
       future law: that love tied to power will eventually try to preserve itself beyond
       its allotted span. This becomes the seed of the entire Dominion.</p>
-    </div>
+    </details>
 
-    <div class="system-block" id="icewarden-fall">
-      <h3>The Fall of the Icewardens</h3>
+    <details class="system-block" id="icewarden-fall" open>
+      <summary><h3>The Fall of the Icewardens</h3></summary>
       <p>One of Campaign I's central faction histories, not a footnote to the Frost Seal
       entry above: a Warden lineage losing its custodial purpose and becoming a genuine
       threat, without that implying its whole bloodline or element was ever inherently
@@ -789,10 +846,10 @@
       Taren, and their allies settled the Seal and ended the threat during Campaign I.
       Nothing in the surviving record establishes that every Icewarden fell, or that
       every northern descendant joined the Icebinders.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Timeline B's Reconciliation — Correction, Not Erasure</h3>
+    <details class="system-block" id="timeline-b-s-reconciliation-correction-not-erasure" open>
+      <summary><h3>Timeline B's Reconciliation — Correction, Not Erasure</h3></summary>
       <p>Campaigns B2 and B3 rewrite Seal theory in genuinely important ways: a
       proto-Anchor discovered at Hollowrest predates the Heart, Flame, and Stone Seals
       entirely, and Caen's own lineage awakening restores an Icewarden inheritance that
@@ -808,10 +865,10 @@
       complex (Caen's reawakened line) — three branches of one older discipline, with
       the Frost branch's own internal fall-and-survival history now properly on the
       record rather than smoothed away.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Western Icewardens (Campaign B16)</h3>
+    <details class="system-block" id="the-western-icewardens-campaign-b16" open>
+      <summary><h3>The Western Icewardens (Campaign B16)</h3></summary>
       <p>A third branch of the Frost lineage, distinct from both the fallen Icebinders
       and the northern Frostborn: the Western Icewardens split from the northern
       Icewardens generations before the northern collapse that produced the Icebinders,
@@ -874,26 +931,32 @@
       connection to it withdraws downward through the quarry floor rather than
       transferring to Nick or Jarek, confirming Vale was a user of the phenomenon, not
       its entirety.</p>
-    </div>
+    </details>
   </div>
 
   <!-- LEY-HEIRS & DOMINION -->
   <div class="codex-section">
-    <h2>II. Ley-Heirs and the Dominion Pattern</h2>
+    <h2 id="ley-heirs-dominion-pattern">II. Ley-Heirs and the Dominion Pattern</h2>
     <p class="intro">Timeline A's central recurring mechanism — and the thing every
     Severance in the record exists to interrupt.</p>
 
-    <div class="system-block">
-      <h3>Origin</h3>
+    <nav class="part-jump">
+      <a href="#origin">Origin</a>
+      <a href="#severance-as-recurring-countermeasure">Severance as recurring countermeasure</a>
+      <a href="#clause-xi-the-breathing-law">Clause XI — the Breathing Law</a>
+    </nav>
+
+    <details class="system-block" id="origin" open>
+      <summary><h3>Origin</h3></summary>
       <p>Taren redefined Balance as control in Campaign II, fusing the Heart and Veil
       Seals through the Rite of Binding. Ley-Heirs — vessels seeded along the world's
       lines, not of blood but of pattern — were created to keep a particular will
       repeating. The Bond of Chains between Taren and Zethyr, once private tenderness,
       hardened into public sacrament: love rewritten as hierarchy.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Severance as recurring countermeasure</h3>
+    <details class="system-block" id="severance-as-recurring-countermeasure" open>
+      <summary><h3>Severance as recurring countermeasure</h3></summary>
       <p>First enacted by Zethyr at the fall of the Dominion in Campaign II, though he
       has no word for what he's done yet. Edrin Durrel names and consciously repeats it
       in Campaign III. The pattern recurs across the record — Campaign X's Severing
@@ -902,10 +965,10 @@
       no heirs, only choice") — each one ending a specific structure without
       necessarily ending the underlying pattern for good. Campaign XXII proves exactly
       that: the Severance ends recurrence-by-ritual, not recurrence-by-accident.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Clause XI — the Breathing Law</h3>
+    <details class="system-block" id="clause-xi-the-breathing-law" open>
+      <summary><h3>Clause XI — the Breathing Law</h3></summary>
       <p>Forged by Riven Mareth and Ilyen Vael at Bastion Saren in Campaign XI: "Memory
       shall breathe, but not command." Clause XI replaces static Choir recursion with
       adaptive consciousness, letting the world's memory circulate through mortal
@@ -913,26 +976,33 @@
       becomes an anchor-node. Later, in the same campaign, Riven merges Clause Zero
       with the Twelve Herald Houses' original law, permanently binding mercy into the
       Breathing Law's foundation.</p>
-    </div>
+    </details>
   </div>
 
   <!-- TIMELINE B RESONANCE SYSTEM -->
   <div class="codex-section">
-    <h2>III. Timeline B — the Anchor/Thread Resonance System</h2>
+    <h2 id="anchor-thread-resonance">III. Timeline B — the Anchor/Thread Resonance System</h2>
     <p class="intro">An entirely new magical framework, imported from six time-displaced
     travellers and grown independently from there. Timeline B has this knowledge from
     day one — centuries before Timeline A would have discovered it on its own.</p>
 
-    <div class="system-block">
-      <h3>Anchor-Thread Bond</h3>
+    <nav class="part-jump">
+      <a href="#anchor-thread-bond">Anchor-Thread Bond</a>
+      <a href="#the-anchor-web">The Anchor Web</a>
+      <a href="#techniques-pulse-fold-drop-thread-share">Techniques: Pulse, Fold, Drop, Thread-Share</a>
+      <a href="#the-mind-a-third-layer-threat-not-veil-related">The Mind — a third-layer threat, not Veil-related</a>
+    </nav>
+
+    <details class="system-block" id="anchor-thread-bond" open>
+      <summary><h3>Anchor-Thread Bond</h3></summary>
       <p>Founded by Lio Serrin and Caen (Kellan) Vance in Campaign B1 when Lio's
       protective instinct during the founding rupture imprints him as Anchor and Caen
       stabilises him as Thread. Every later Timeline B dyad is measured against this
       founding pair.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Anchor Web</h3>
+    <details class="system-block" id="the-anchor-web" open>
+      <summary><h3>The Anchor Web</h3></summary>
       <p>A magical lattice linking all eight founding figures — Lio, Caen, Arden, Rian,
       Zeth, Talren, Solan, Marrek — born from simultaneous Seal reaction and dyad
       resonance during the Mind's first attack. It allows emotional signalling across
@@ -942,20 +1012,20 @@
       compulsion. Its central risk: if any member is corrupted or lost, the whole web
       destabilises, and it broadcasts anchor signatures that are attractive to hostile
       third-layer entities.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Techniques: Pulse, Fold, Drop, Thread-Share</h3>
+    <details class="system-block" id="techniques-pulse-fold-drop-thread-share" open>
+      <summary><h3>Techniques: Pulse, Fold, Drop, Thread-Share</h3></summary>
       <p>Imported directly from the six travellers' own era. A pulse sends a controlled
       resonance signal; a fold merges two people's resonance temporarily, sometimes as
       deep, private communion; a drop is a controlled emotional descent used to reach
       beneath corruption or crisis; thread-share lets a stabiliser take on some of an
       anchor's load directly. These recur constantly across both timelines' later
       campaigns, most dramatically in Campaign XXIV's Living Dyad work.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Mind — a third-layer threat, not Veil-related</h3>
+    <details class="system-block" id="the-mind-a-third-layer-threat-not-veil-related" open>
+      <summary><h3>The Mind — a third-layer threat, not Veil-related</h3></summary>
       <p>Destroyed in Campaign B1, but its existence sets canon: not all deep-layer
       threats trace back to the Veil. The Mind had no ideology, only a pattern-harvest
       logic — it hunts a specific signature, not people generally: the moment a nascent
@@ -981,16 +1051,21 @@
       recorded rather than simply ending one life each — an Anchor bond that never
       finishes forming has no history to unmake piece by piece, only a pattern to
       remove entirely.</p>
-    </div>
+    </details>
   </div>
 
   <!-- LEY-HEIR OVERWRITE SYSTEM -->
   <div class="codex-section">
-    <h2>IV. The Ley-Heir Overwrite System</h2>
+    <h2 id="ley-heir-overwrite-system">IV. The Ley-Heir Overwrite System</h2>
     <p class="intro">Governs Caen and Lio/Vareth echo continuity specifically —
     established canon from Campaigns V, B5, and B6. The system is not designed for
     chaotic possession; it's designed for ideological succession, and it rewards
     alignment, not force.</p>
+
+    <nav class="part-jump">
+      <a href="#two-pathways">Two pathways</a>
+      <a href="#countermeasures">Countermeasures</a>
+    </nav>
 
     <table class="stage-table">
       <tr><th>Stage</th><th>Name</th><th>What happens</th></tr>
@@ -1002,42 +1077,50 @@
       <tr><td class="stage-num">5</td><td>Forced Overwrite</td><td>Requires an active conduit or amplifier, near-total alignment, and no counter-harmonic field or emotional anchor. Identity is suppressed, not destroyed — the host can resurface under extreme counter-harmonic pressure.</td></tr>
     </table>
 
-    <div class="system-block">
-      <h3>Two pathways</h3>
+    <details class="system-block" id="two-pathways" open>
+      <summary><h3>Two pathways</h3></summary>
       <p><strong>Caen path</strong> — strategic mind, authority impulse, order over
       freedom; overwrite style is structural domination and political reformation,
       calculated rather than chaotic. <strong>Lio/Vareth path</strong> — devotional
       intensity, identity fusion through love, surrender as strength; Lio doesn't
       conquer, he binds.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Countermeasures</h3>
+    <details class="system-block" id="countermeasures" open>
+      <summary><h3>Countermeasures</h3></summary>
       <p>A strong mutual emotional anchor, a divine counter-harmonic field (Twilight
       magic proven effective in Campaign B6), conscious rejection of ideological
       alignment, physical distance from conduit infrastructure, and public
       accountability — the echo prefers secrecy and loses power in the open.</p>
-    </div>
+    </details>
   </div>
 
   <!-- RECURRING TECHNIQUES -->
   <div class="codex-section">
-    <h2>V. Recurring Techniques and Institutional Magic</h2>
+    <h2 id="recurring-techniques">V. Recurring Techniques and Institutional Magic</h2>
     <p class="intro">Systems that show up in more than one campaign, or that define how
     an entire institution practises magic day to day rather than in a crisis.</p>
 
-    <div class="system-block">
-      <h3>The Witness-Truth Principle</h3>
+    <nav class="part-jump">
+      <a href="#the-witness-truth-principle">The Witness-Truth Principle</a>
+      <a href="#consent-constraint-in-neutral-space">Consent Constraint in Neutral Space</a>
+      <a href="#shadow-sorcery-presence-tap-and-leash-darkness-discipline">Shadow Sorcery — Presence, Tap &amp; Leash, Darkness Discipline</a>
+      <a href="#civic-wardcraft-logging-wards">Civic Wardcraft — Logging Wards</a>
+      <a href="#saint-wards-and-chosen-allegiance">Saint-Wards and Chosen Allegiance</a>
+    </nav>
+
+    <details class="system-block" id="the-witness-truth-principle" open>
+      <summary><h3>The Witness-Truth Principle</h3></summary>
       <p>Some of the deepest workings in Amora don't accept authority as proof — they
       accept witness, and increasingly, <em>true</em> witness: living and personal, not
       a stamp, a court ruling, or a proxy attestation. Under-Vault mechanisms at Durrel
       Ridge repeatedly demand witness before they'll act, and escalate their
       requirements the moment coercion is detected. This isn't bureaucratic formality —
       it's a metaphysical constraint the magic itself enforces (Campaign B9).</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Consent Constraint in Neutral Space</h3>
+    <details class="system-block" id="consent-constraint-in-neutral-space" open>
+      <summary><h3>Consent Constraint in Neutral Space</h3></summary>
       <p>Certain spaces enforce consent as a binding magical condition rather than a
       social nicety. Refusal isn't just an emotional act inside these spaces — it
       becomes recorded truth that can void or unwind a claim that would otherwise take
@@ -1046,10 +1129,10 @@
       beneath Durrel Ridge is the clearest example: it requires the caster to ask
       consent and records refusal directly, forcing a bargain rather than a command
       (Campaign B9).</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Shadow Sorcery — Presence, Tap &amp; Leash, Darkness Discipline</h3>
+    <details class="system-block" id="shadow-sorcery-presence-tap-and-leash-darkness-discipline" open>
+      <summary><h3>Shadow Sorcery — Presence, Tap &amp; Leash, Darkness Discipline</h3></summary>
       <p>Mark Val's magic formalises across Campaigns B7–B8 into a genuine discipline.
       Presence Form is his root expression — a social compression aura that makes a
       space feel smaller and people feel pressured, dangerous as an untrained reflex
@@ -1059,10 +1142,10 @@
       Darkness Discipline formalises his signature technique the same way — anchor
       placement, coordinated rim-fighting, and clean dismissal on command — turning a
       personal panic wall into a genuine team tool.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Civic Wardcraft — Logging Wards</h3>
+    <details class="system-block" id="civic-wardcraft-logging-wards" open>
+      <summary><h3>Civic Wardcraft — Logging Wards</h3></summary>
       <p>Evermere's own ward tradition, born from relief bureaucracy and civic
       paranoia rather than battle magic: wards built to record, not repel. A logging
       ward produces a quiet "tick" — a recorded moment — rather than an alarm or harm,
@@ -1071,10 +1154,10 @@
       exactly what Evermere's institutions actually fear: panic and scapegoating, not
       intrusion itself. Countered through distance discipline, misdirection, or
       controlled tag suppression (Campaign B8).</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Saint-Wards and Chosen Allegiance</h3>
+    <details class="system-block" id="saint-wards-and-chosen-allegiance" open>
+      <summary><h3>Saint-Wards and Chosen Allegiance</h3></summary>
       <p>A second, independent proof of the same principle the Witness-Truth workings
       demonstrate at Durrel Ridge: sacred recognition in Amora tracks genuine chosen
       alignment rather than institutional status. Silver Bastion's Saint-Wards, altered
@@ -1085,19 +1168,33 @@
       servant-light paths reopen entirely on their own. The ward's condition for him was
       never purity or ordination; it was that the working couldn't claim, bind, convert,
       or oath-lock him against his will (Campaign B14).</p>
-    </div>
+    </details>
   </div>
 
   <!-- SECTION VI -->
   <div class="codex-section">
-    <h2>VI. Meaning, Identity, and Relational Coercion — Campaigns B12–B15</h2>
+    <h2 id="meaning-identity-coercion">VI. Meaning, Identity, and Relational Coercion — Campaigns B12–B15</h2>
     <p class="intro">The Durrel line's final three Timeline B campaigns turn on a shared
     question: how magic tells the difference between desire someone genuinely chose and
     desire that's been quietly rewritten for them. Desire itself is never the corruption
     in these campaigns — concealed control operating inside it is.</p>
 
-    <div class="system-block">
-      <h3>Warden of Meaning</h3>
+    <nav class="part-jump">
+      <a href="#warden-of-meaning">Warden of Meaning</a>
+      <a href="#identity-conditioning-and-false-consent-architecture-b13">Identity Conditioning and False-Consent Architecture (B13)</a>
+      <a href="#coercion-aware-bloodline-wards">Coercion-Aware Bloodline Wards</a>
+      <a href="#the-rite-of-sovereign-return">The Rite of Sovereign Return</a>
+      <a href="#cleansing-without-erasing">Cleansing Without Erasing</a>
+      <a href="#the-ruler-ward-knight-ward-anchor-structure-b11-b14">The Ruler / Ward-Knight / Ward-Anchor Structure (B11–B14)</a>
+      <a href="#reciprocal-compulsion">Reciprocal Compulsion</a>
+      <a href="#the-keystone-bind-b10-b15">The Keystone Bind (B10–B15)</a>
+      <a href="#false-kin-projection">False-Kin Projection</a>
+      <a href="#light-informed-consent-and-coercive-liberation">Light, Informed Consent, and Coercive Liberation</a>
+      <a href="#radiant-reversal">Radiant Reversal</a>
+    </nav>
+
+    <details class="system-block" id="warden-of-meaning" open>
+      <summary><h3>Warden of Meaning</h3></summary>
       <p>Jack Durrel's specific magical function, established in Campaign B12: the power
       to define and defend meaning inside bonds, vows, and witness — heir to a Durrel-line
       capability distinct from Taren-Ridge's own Warden role established in B9. Tarenus's
@@ -1106,10 +1203,10 @@
       something larger still: restoring a corrupted sacred site's true identity outright,
       severing Silver Bastion's false imposed identity as the Veiled Citadel and returning
       its ward-anchor to the Light.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Identity Conditioning and False-Consent Architecture (B13)</h3>
+    <details class="system-block" id="identity-conditioning-and-false-consent-architecture-b13" open>
+      <summary><h3>Identity Conditioning and False-Consent Architecture (B13)</h3></summary>
       <p>Thorn House's central technology: gradual isolation and magically-reinforced
       conditioning framed the entire time as ordinary intimacy, until an entirely separate
       persona is built beneath a public-facing mask. Naming functions as identity routing
@@ -1119,39 +1216,39 @@
       conditions another can be conditioned in turn by someone more senior in the same
       structure, which is exactly what happens to Rul Hask once Sareth turns the same
       method on him.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Coercion-Aware Bloodline Wards</h3>
+    <details class="system-block" id="coercion-aware-bloodline-wards" open>
+      <summary><h3>Coercion-Aware Bloodline Wards</h3></summary>
       <p>Tarenus's Vault beneath Durrel Ridge is permanently re-warded after Campaign B13
       to close a vulnerability the campaign exposed: coerced Durrel blood no longer counts
       as valid access. Blood alone was never meant to be the whole test — a ward that
       checks bloodline without checking consent is a ward with a hole in it, and the Vault
       is rebuilt specifically so it can't be walked through by someone acting under
       someone else's control, even if their blood is genuine.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Rite of Sovereign Return</h3>
+    <details class="system-block" id="the-rite-of-sovereign-return" open>
+      <summary><h3>The Rite of Sovereign Return</h3></summary>
       <p>Performed at the Evermere shrine: restores a conditioned victim fully and cleanly
       as themselves while deliberately preserving every memory of what happened, rather
       than erasing it. The altered persona remains accessible afterward only as memory,
       never again as master — the rite's whole design assumes that carrying the memory
       intact, not forgetting it, is what actually breaks its hold for good.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Cleansing Without Erasing</h3>
+    <details class="system-block" id="cleansing-without-erasing" open>
+      <summary><h3>Cleansing Without Erasing</h3></summary>
       <p>A consistent principle across B13 and B14's restorations: cleansing removes
       active command, not the person's memory of what was done to them. Rul Hask, Edran
       Valehart, and later both Mike and Evan are all restored this way — treated as
       victims of what was done to them rather than participants in it, with nothing about
       the experience itself erased from their own memory, only the mechanism controlling
       them broken.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Ruler / Ward-Knight / Ward-Anchor Structure (B11–B14)</h3>
+    <details class="system-block" id="the-ruler-ward-knight-ward-anchor-structure-b11-b14" open>
+      <summary><h3>The Ruler / Ward-Knight / Ward-Anchor Structure (B11–B14)</h3></summary>
       <p>Cameron's method of conquering Silver Bastion: a corrupted fortress-soul
       mechanism (the ward-anchor) bound through a living conduit (Gavren, the ward-knight)
       to a ruling authority (Cameron himself) in a single interlocking structure. Breaking
@@ -1159,10 +1256,10 @@
       ward-anchor directly — collapses the whole arrangement, which is exactly how Mike
       Rookvale ends it in Campaign B14: Gavren and Cameron both killed, Jack restores the
       ward-anchor, and the entire structure falls in the same operation.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Reciprocal Compulsion</h3>
+    <details class="system-block" id="reciprocal-compulsion" open>
+      <summary><h3>Reciprocal Compulsion</h3></summary>
       <p>Lucien Varric's final working, built specifically to claim Mike Rookvale even
       after Lucien's own death, demonstrates a working that can compel both roles inside
       a relationship at once: Mike's own wish to submit is magnified into something
@@ -1172,10 +1269,10 @@
       "obeying" one. Recognising an appearance of consent that's actually disguising
       compulsion on both sides at once is what lets Jack and Caelen break it before it
       fully sets.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>The Keystone Bind (B10–B15)</h3>
+    <details class="system-block" id="the-keystone-bind-b10-b15" open>
+      <summary><h3>The Keystone Bind (B10–B15)</h3></summary>
       <p>Rhalen Valecour's method of ruling Brevair without ever wearing a crown — a
       concealed magical architecture routing military commands, civic appointments,
       household obedience, grain distribution, judicial decisions, gate permissions, and
@@ -1194,10 +1291,10 @@
       triggered when the conduit is lost. Fully severed in Campaign B15, at real cost —
       the conduit's heart stops during the removal, and the act is performed partly
       without his informed consent.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>False-Kin Projection</h3>
+    <details class="system-block" id="false-kin-projection" open>
+      <summary><h3>False-Kin Projection</h3></summary>
       <p>A hostile Veil manifestation recorded for the first time in Campaign B15: an
       apparition wearing the appearance of a specific dead person known to the target —
       in this case, Taren's deceased grandmother Seren Durrel — sent through a breach to
@@ -1206,10 +1303,10 @@
       real person's soul, ghost, or surviving consciousness; its accuracy shows the
       attacking system has observed or extracted personal memory, not that it has any
       genuine access to the dead.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Light, Informed Consent, and Coercive Liberation</h3>
+    <details class="system-block" id="light-informed-consent-and-coercive-liberation" open>
+      <summary><h3>Light, Informed Consent, and Coercive Liberation</h3></summary>
       <p>An explicit determination the Codex reaches following Campaign B15, extending
       B13 and B14's principle that visible consent under concealed magic isn't informed
       consent: Light itself does not automatically guarantee a fully consensual process.
@@ -1224,10 +1321,10 @@
       possession and rule — the distinction between someone destroying a cage without
       claiming what's inside it, and someone building the cage to own what's inside it,
       remains real even when neither party gets to walk away clean.</p>
-    </div>
+    </details>
 
-    <div class="system-block">
-      <h3>Radiant Reversal</h3>
+    <details class="system-block" id="radiant-reversal" open>
+      <summary><h3>Radiant Reversal</h3></summary>
       <p>A Luminara-channelled technique Taren Durrel uses against hostile magical
       connections in Campaign B15: rather than simply blocking or severing a tether,
       he sends Light back along it toward its source. Used three times — through a
@@ -1237,12 +1334,12 @@
       move the person on the other end — it creates space around their identity rather
       than acting on it directly, letting them choose for themselves once the pressure is
       lifted.</p>
-    </div>
+    </details>
   </div>
 
   <!-- WHAT TO READ NEXT -->
   <div class="codex-section">
-    <h2>Where each system shows up</h2>
+    <h2 id="system-index">Where each system shows up</h2>
     <p class="intro">This page is the reference; the campaign pages are where each
     system actually plays out. Seals and Binders: Campaigns I, B2, B3, B16, B17. The
     Storm Great Seal's location and Storm Walker: Campaign B19. The Storm Warden's
