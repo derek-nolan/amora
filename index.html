@@ -7,112 +7,142 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .hero-glow {
-    position: relative;
-    padding-top: 20px;
-  }
-  .hero-glow::before {
-    content: "";
-    position: absolute;
-    top: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 700px;
-    height: 400px;
-    background: radial-gradient(ellipse at center, rgba(185,134,63,0.14) 0%, rgba(127,161,179,0.08) 45%, transparent 75%);
-    pointer-events: none;
+  /* ---- Homepage-only components ---- */
+  .hero-inner { display: grid; }
+  .hero-inner > * { grid-area: 1 / 1; }
+  .hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  .seal-rings {
+    align-self: center;
+    justify-self: center;
+    width: 560px; height: 560px;
     z-index: 0;
+    opacity: 0.45;
+    pointer-events: none;
   }
-  .hero-glow > * { position: relative; z-index: 1; }
+  .ring-bronze { animation: spin-cw 90s linear infinite; transform-origin: center; }
+  .ring-steel { animation: spin-ccw 120s linear infinite; transform-origin: center; }
+  @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spin-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ring-bronze, .ring-steel { animation: none; }
+  }
+
+  .hero h1 .accent-a { color: var(--bronze); font-style: italic; }
+  .hero h1 .accent-b { color: var(--steel); font-style: italic; }
+
+  .hero-ctas { display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 13px 22px; border-radius: 5px; border: 1px solid var(--bronze-dim);
+    color: var(--vellum); background: linear-gradient(180deg, rgba(217,162,78,0.14), rgba(217,162,78,0.03));
+    transition: border-color .18s, transform .18s, box-shadow .18s;
+  }
+  .cta-btn:hover { border-color: var(--bronze); transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--glow-bronze); color: var(--bronze-bright); }
+  .cta-btn.steel { border-color: var(--steel-dim); background: linear-gradient(180deg, rgba(127,196,224,0.14), rgba(127,196,224,0.03)); }
+  .cta-btn.steel:hover { border-color: var(--steel); box-shadow: 0 10px 30px -10px var(--glow-steel); color: var(--steel-bright); }
 
   .map-frame-home {
-    max-width: 900px;
-    margin: 8px auto 0;
-    border: 1px solid var(--hairline);
-    background: var(--ink-raised);
-    border-radius: 4px;
-    overflow: hidden;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    position: relative; z-index: 1;
+    max-width: 920px; margin: 48px auto 0; border: 1px solid var(--hairline); border-radius: 10px;
+    overflow: hidden; background: var(--ink-raised); box-shadow: 0 30px 70px -30px rgba(0,0,0,0.7);
   }
-  .map-frame-home img { width: 100%; height: auto; display: block; }
-  .map-frame-home figcaption {
-    text-align: center;
-    font-family: 'Spectral', serif;
-    font-style: italic;
-    color: var(--vellum-dim);
-    font-size: .84rem;
-    padding: 10px 14px 14px;
-  }
+  .map-frame-home img { width: 100%; height: auto; display: block; filter: saturate(1.05) contrast(1.03); }
+  .map-frame-home figcaption { text-align: center; font-style: italic; color: var(--vellum-dim); font-size: .85rem; padding: 14px 18px 18px; }
   .map-frame-home figcaption a { color: var(--steel); }
 
-  .stat-row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0;
-    margin: 38px 0 4px;
-    border-top: 1px dotted var(--hairline);
-    border-bottom: 1px dotted var(--hairline);
-    padding: 18px 0;
+  .stat-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; margin: 56px 0 10px; position: relative; }
+  .stat-strip::before {
+    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 1px; background: linear-gradient(90deg, var(--bronze), var(--steel));
   }
-  .stat-item {
-    text-align: center;
-    padding: 0 28px;
-    border-left: 1px solid var(--hairline);
-  }
-  .stat-item:first-child { border-left: none; }
+  .stat-item { text-align: center; padding: 22px 30px 0; position: relative; }
+  .stat-item:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 30%; bottom: 10%; width: 1px; background: var(--hairline); }
   .stat-num {
-    display: block;
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    font-size: 1.7rem;
-    color: var(--bronze);
+    display: block; font-family: 'Fraunces', serif; font-weight: 700; font-size: 2rem;
+    background: linear-gradient(180deg, var(--vellum), var(--bronze));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .stat-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .64rem;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: var(--vellum-dim);
-  }
-  @media (max-width: 600px) {
-    .stat-item { padding: 0 14px; }
-    .stat-num { font-size: 1.3rem; }
-  }
+  .stat-label { font-family: 'JetBrains Mono', monospace; font-size: .64rem; text-transform: uppercase; letter-spacing: .1em; color: var(--vellum-dim); }
+  @media (max-width: 680px) { .stat-item { padding: 14px 16px 0; } .stat-num { font-size: 1.4rem; } }
 
-  .explore-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 12px;
-    margin: 20px 0 10px;
+  .section-label {
+    display: flex; align-items: center; gap: 14px;
+    text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; color: var(--vellum-dim);
+    margin: 70px 0 28px; font-family: 'JetBrains Mono', monospace;
   }
-  .explore-card {
-    display: block;
-    text-decoration: none;
-    border: 1px solid var(--hairline);
+  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
+
+  .timeline-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .timeline-pair { grid-template-columns: 1fr; } }
+  .portal-card {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--hairline); border-radius: 10px;
     background: var(--ink-raised);
-    border-radius: 3px;
-    padding: 16px 16px 14px;
-    transition: border-color .15s, transform .15s;
+    padding: 34px 30px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
   }
-  .explore-card:hover { border-color: var(--bronze); transform: translateY(-2px); }
+  .portal-card::before {
+    content: ""; position: absolute; inset: -40% -40% auto auto; width: 70%; height: 70%;
+    background: radial-gradient(circle, var(--glow-bronze), transparent 70%);
+    opacity: .5; pointer-events: none;
+  }
+  .portal-card.b::before { background: radial-gradient(circle, var(--glow-steel), transparent 70%); }
+  .portal-card:hover { transform: translateY(-4px); border-color: var(--hairline-bright); box-shadow: 0 24px 60px -20px rgba(0,0,0,0.6); }
+  .portal-card .stamp {
+    position: relative; display: inline-block; font-size: 0.68rem; letter-spacing: 0.08em;
+    color: var(--bronze); border: 1px solid var(--bronze-dim); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .portal-card.b .stamp { color: var(--steel); border-color: var(--steel-dim); }
+  .portal-card h2 { position: relative; margin: 0 0 12px; font-size: 1.55rem; }
+  .portal-card p { position: relative; color: var(--vellum-dim); font-size: 0.97rem; }
+  .portal-card .enter-link {
+    position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--bronze); border-bottom: 1px solid var(--bronze-dim); padding-bottom: 3px;
+  }
+  .portal-card.b .enter-link { color: var(--steel); border-bottom-color: var(--steel-dim); }
+  .portal-card .enter-link .arrow { transition: transform .2s; }
+  .portal-card:hover .enter-link .arrow { transform: translateX(4px); }
+
+  .guide-path { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 4px; }
+  .guide-path li { counter-increment: step; position: relative; padding: 18px 0 18px 52px; border-bottom: 1px dotted var(--hairline); }
+  .guide-path li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 16px; width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--bronze-dim); color: var(--bronze); font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+    display: flex; align-items: center; justify-content: center; background: var(--ink-raised);
+  }
+  .guide-path li:nth-child(even)::before { border-color: var(--steel-dim); color: var(--steel); }
+  .guide-path .who { color: var(--vellum); font-weight: 600; display: block; margin-bottom: 3px; font-family: 'Fraunces', serif; }
+  .guide-path .role { color: var(--vellum-dim); font-size: 0.94rem; }
+
+  .explore-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 10px; }
+  .explore-card {
+    grid-column: span 2;
+    display: block; text-decoration: none; position: relative; overflow: hidden;
+    border: 1px solid var(--hairline); background: var(--ink-raised); border-radius: 10px;
+    padding: 22px 20px 20px; transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .explore-card.wide { grid-column: span 3; }
+  @media (max-width: 900px) { .explore-card, .explore-card.wide { grid-column: span 3; } }
+  @media (max-width: 600px) { .explore-card, .explore-card.wide { grid-column: span 6; } }
+  .explore-card:hover { border-color: var(--bronze); transform: translateY(-3px); box-shadow: 0 20px 45px -20px rgba(0,0,0,0.65); }
   .explore-card .explore-icon {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: .68rem;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--bronze);
-    display: block;
-    margin-bottom: 6px;
+    width: 34px; height: 34px; margin-bottom: 14px; color: var(--bronze);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--bronze-dim); border-radius: 8px;
   }
-  .explore-card h3 { margin: 0 0 4px; font-size: 1rem; color: var(--vellum); }
-  .explore-card p { margin: 0; font-size: .8rem; color: var(--vellum-dim); }
+  .explore-card .explore-icon svg { width: 18px; height: 18px; }
+  .explore-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .explore-card p { margin: 0; font-size: .85rem; color: var(--vellum-dim); }
 </style>
 </head>
 <body>
+<div class="starfield"></div>
 
 <header class="site-header">
-  <div class="wordmark">Amora<span>The Continuity Ledger</span></div>
+  <div class="wordmark"><svg class="mark-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="31" fill="#07080c"/><path d="M32 1 A31 31 0 0 1 32 63 Z" fill="#7fc4e0"/><path d="M32 1 A31 31 0 0 0 32 63 Z" fill="#d9a24e"/><circle cx="32" cy="32" r="23" fill="#07080c"/><g stroke="#ece3cc" stroke-width="2" stroke-linecap="round"><line x1="32" y1="12" x2="32" y2="20"/><line x1="32" y1="44" x2="32" y2="52"/><line x1="12" y1="32" x2="20" y2="32"/><line x1="44" y1="32" x2="52" y2="32"/><line x1="18.6" y1="18.6" x2="24" y2="24"/><line x1="40" y1="40" x2="45.4" y2="45.4"/><line x1="45.4" y1="18.6" x2="40" y2="24"/><line x1="24" y1="40" x2="18.6" y2="45.4"/></g><circle cx="32" cy="32" r="6.5" fill="none" stroke="#ece3cc" stroke-width="2"/><circle cx="32" cy="32" r="2" fill="#ece3cc"/></svg><span>Amora<span>The Continuity Ledger</span></span></div>
   <nav class="tab-index">
     <a href="index.html" class="current">Home</a>
     <a href="timeline-a.html">Timeline A</a>
@@ -141,13 +171,35 @@
 
 <div class="shell">
 
-  <section class="hero hero-glow">
-    <div class="eyebrow">Compiled by the Evermere Collegium · Working Canon Edition</div>
-    <h1>Two threads. One world, unmade and reforged.</h1>
-    <p class="lede">Amora has ended once and begun again. This ledger tracks both histories —
-    the completed cycle of Timeline A, and the reforged world of Timeline B born from its
-    fracture — across founding, dominion, machine, and cyberpunk ages, from 0 ARV to the
-    Fracture and back to 0 ARV once more.</p>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="seal-rings">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <g class="ring-bronze" fill="none" stroke="#d9a24e" stroke-opacity="0.35" stroke-width="1">
+            <circle cx="200" cy="200" r="190"/>
+            <circle cx="200" cy="200" r="190" stroke-dasharray="2 10"/>
+          </g>
+          <g class="ring-steel" fill="none" stroke="#7fc4e0" stroke-opacity="0.35" stroke-width="1">
+            <circle cx="200" cy="200" r="150"/>
+            <circle cx="200" cy="200" r="150" stroke-dasharray="1 8"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow">Compiled by the Evermere Collegium · Working Canon Edition</div>
+        <h1>Two threads. <span class="accent-a">One world</span>,<br>unmade and <span class="accent-b">reforged</span>.</h1>
+        <p class="lede">Amora has ended once and begun again. This ledger tracks both histories —
+        the completed cycle of Timeline A, and the reforged world of Timeline B born from its
+        fracture — across founding, dominion, machine, and cyberpunk ages, from 0 ARV to the
+        Fracture and back to 0 ARV once more.</p>
+
+        <div class="hero-ctas">
+          <a class="cta-btn" href="timeline-a.html">Enter Timeline A <span class="arrow">→</span></a>
+          <a class="cta-btn steel" href="timeline-b.html">Enter Timeline B <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
 
     <figure class="map-frame-home">
       <img src="maps/vanmere-343arv-postcorvane-thumb.jpg" alt="Map of Vanmere c. 343 ARV, showing Nareth Isle and Belisar, Evermere, Highever and the ruined Badlands, and Brevair with Corvane and the Greywake Range to the east">
@@ -158,7 +210,7 @@
     </figure>
   </section>
 
-  <div class="stat-row">
+  <div class="stat-strip">
     <div class="stat-item"><span class="stat-num">50</span><span class="stat-label">Campaigns</span></div>
     <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Timelines</span></div>
     <div class="stat-item"><span class="stat-num">100+</span><span class="stat-label">Characters</span></div>
@@ -167,76 +219,73 @@
     <div class="stat-item"><span class="stat-num">10760</span><span class="stat-label">Years spanned</span></div>
   </div>
 
+  <div class="section-label">The two cycles</div>
   <div class="timeline-pair">
-    <div class="timeline-card a">
+    <div class="portal-card a">
       <span class="stamp">0 – 9800 ARV · Campaigns I–XXV</span>
       <h2>Timeline A — The Completed Cycle</h2>
       <p>The Durrel bond is struck at Silver Bastion and the world spends nine ages
       discovering what devotion becomes when it hardens into rule — empire, machine,
       republic, and neon — before folding back on itself.</p>
-      <p><a href="timeline-a.html">Enter Timeline A →</a></p>
+      <a class="enter-link" href="timeline-a.html">Enter Timeline A <span class="arrow">→</span></a>
     </div>
-    <div class="timeline-card b">
+    <div class="portal-card b">
       <span class="stamp">0 – later Spring c. 344 ARV (reforged), plus c. -938, c. -928, c. -922, and c. -920 ARV Oath Wars prequels · Campaigns B1–B25</span>
       <h2>Timeline B — The Reforged Cycle</h2>
       <p>Six travellers from the end of Timeline A land at its beginning. Taren and
       Zethyr are unmade before the Dominion can ever form — but the world still finds
       new ways to build succession around powerful bonds.</p>
-      <p><a href="timeline-b.html">Enter Timeline B →</a></p>
+      <a class="enter-link" href="timeline-b.html">Enter Timeline B <span class="arrow">→</span></a>
     </div>
   </div>
 
-  <section>
-    <h2 style="text-transform:uppercase;letter-spacing:.1em;font-size:1rem;color:var(--vellum-dim);border-bottom:1px solid var(--hairline);padding-bottom:8px;">Where to start</h2>
-    <ul class="cast-list">
-      <li><span class="who">Just want the highlights?</span> <span class="role">Read <a href="campaign-i.html">Campaign I</a> (~6 min) for the founding bond, then <a href="lore.html">Lore</a> for the world's shape — enough to follow everything else.</span></li>
-      <li><span class="who">Starting Timeline A?</span> <span class="role">Begin at <a href="campaign-i.html">Campaign I — The Heartwardens</a> (~6 min) and follow <a href="timeline-a.html">Timeline A</a> in order — the completed cycle, 25 campaigns end to end.</span></li>
-      <li><span class="who">Starting Timeline B?</span> <span class="role">Begin at <a href="campaign-b1.html">Campaign B1 — The Anchor at Silver Bastion</a> (~7 min) and follow <a href="timeline-b.html">Timeline B</a> in order — the reforged world, still being written.</span></li>
-      <li><span class="who">Tracking dates?</span> <span class="role">The <a href="chronology.html">Chronology</a> page lays out the full ARV count across both timelines, including the Ancient Amora prequel history.</span></li>
-      <li><span class="who">Something look inconsistent?</span> <span class="role">Check the <a href="canon-ledger.html">Canon Ledger</a> before assuming it's an error — most naming variants are recorded on purpose.</span></li>
-    </ul>
-  </section>
+  <div class="section-label">Where to start</div>
+  <ul class="guide-path">
+    <li><span class="who">Just want the highlights?</span> <span class="role">Read <a href="campaign-i.html">Campaign I</a> (~6 min) for the founding bond, then <a href="lore.html">Lore</a> for the world's shape — enough to follow everything else.</span></li>
+    <li><span class="who">Starting Timeline A?</span> <span class="role">Begin at <a href="campaign-i.html">Campaign I — The Heartwardens</a> (~6 min) and follow <a href="timeline-a.html">Timeline A</a> in order — the completed cycle, 25 campaigns end to end.</span></li>
+    <li><span class="who">Starting Timeline B?</span> <span class="role">Begin at <a href="campaign-b1.html">Campaign B1 — The Anchor at Silver Bastion</a> (~7 min) and follow <a href="timeline-b.html">Timeline B</a> in order — the reforged world, still being written.</span></li>
+    <li><span class="who">Tracking dates?</span> <span class="role">The <a href="chronology.html">Chronology</a> page lays out the full ARV count across both timelines, including the Ancient Amora prequel history.</span></li>
+    <li><span class="who">Something look inconsistent?</span> <span class="role">Check the <a href="canon-ledger.html">Canon Ledger</a> before assuming it's an error — most naming variants are recorded on purpose.</span></li>
+  </ul>
 
-  <section>
-    <h2 style="text-transform:uppercase;letter-spacing:.1em;font-size:1rem;color:var(--vellum-dim);border-bottom:1px solid var(--hairline);padding-bottom:8px;margin-top:40px;">Explore further</h2>
-    <div class="explore-grid">
-      <a class="explore-card" href="characters.html">
-        <span class="explore-icon">Who</span>
-        <h3>Characters</h3>
-        <p>Full biographies for every protagonist and their partners, both timelines.</p>
-      </a>
-      <a class="explore-card" href="atlas.html">
-        <span class="explore-icon">Where</span>
-        <h3>Atlas</h3>
-        <p>Every region traced campaign by campaign, plus the interactive map viewer.</p>
-      </a>
-      <a class="explore-card" href="magic-codex.html">
-        <span class="explore-icon">How</span>
-        <h3>Magic Codex</h3>
-        <p>The Seals, the Ley-Heir cycle, and Timeline B's resonance system explained.</p>
-      </a>
-      <a class="explore-card" href="factions.html">
-        <span class="explore-icon">Who Rules</span>
-        <h3>Factions</h3>
-        <p>Orders, institutions, and the doctrines that rose and fell across both timelines.</p>
-      </a>
-      <a class="explore-card" href="relics.html">
-        <span class="explore-icon">What</span>
-        <h3>Relics</h3>
-        <p>The objects and sites with real world-historical weight, across every age.</p>
-      </a>
-      <a class="explore-card" href="lore.html">
-        <span class="explore-icon">Why</span>
-        <h3>Lore</h3>
-        <p>Deep history and the systems beneath it all — the Oath Wars, the Shattering, Severance, and ARV dating.</p>
-      </a>
-      <a class="explore-card" href="updates.html">
-        <span class="explore-icon">New</span>
-        <h3>Site Updates</h3>
-        <p>What's been added, corrected, or rebuilt on this site, newest first.</p>
-      </a>
-    </div>
-  </section>
+  <div class="section-label">Explore further</div>
+  <div class="explore-grid">
+    <a class="explore-card wide" href="characters.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.3-4 4-6 7.5-6s6.2 2 7.5 6"/></svg></span>
+      <h3>Characters</h3>
+      <p>Full biographies for every protagonist and their partners, both timelines.</p>
+    </a>
+    <a class="explore-card" href="atlas.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg></span>
+      <h3>Atlas</h3>
+      <p>Every region traced campaign by campaign, plus the interactive map viewer.</p>
+    </a>
+    <a class="explore-card" href="magic-codex.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span>
+      <h3>Magic Codex</h3>
+      <p>The Seals, the Ley-Heir cycle, and Timeline B's resonance system explained.</p>
+    </a>
+    <a class="explore-card" href="factions.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7z"/></svg></span>
+      <h3>Factions</h3>
+      <p>Orders, institutions, and the doctrines that rose and fell across both timelines.</p>
+    </a>
+    <a class="explore-card" href="relics.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 5h5l-4 4 1.5 6L12 14l-5.5 3L8 11 4 7h5z"/></svg></span>
+      <h3>Relics</h3>
+      <p>The objects and sites with real world-historical weight, across every age.</p>
+    </a>
+    <a class="explore-card wide" href="lore.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5V5a2 2 0 012-2h11a1 1 0 011 1v15"/><path d="M4 19.5A2.5 2.5 0 016.5 17H18"/></svg></span>
+      <h3>Lore</h3>
+      <p>Deep history and the systems beneath it all — the Oath Wars, the Shattering, Severance, and ARV dating.</p>
+    </a>
+    <a class="explore-card wide" href="updates.html">
+      <span class="explore-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <h3>Site Updates</h3>
+      <p>What's been added, corrected, or rebuilt on this site, newest first.</p>
+    </a>
+  </div>
 
 </div>
 
